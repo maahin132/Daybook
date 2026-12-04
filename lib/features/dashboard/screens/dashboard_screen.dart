@@ -22,17 +22,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : AppTheme.midnightBlue;
-    final mutedColor = isDark ? AppTheme.silver : Colors.blueGrey;
-    final cardColor = Theme.of(context).cardTheme.color ??
-        (isDark ? AppTheme.darkSurface : Colors.white);
+    const textColor = AppTheme.midnightBlue;
+    const mutedColor = Colors.blueGrey;
+    const cardColor = Colors.white;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
-          // Top Header - Rounded Bottom Corners
+          // Top Header
           ClipRRect(
             borderRadius: const BorderRadius.only(
               bottomLeft: Radius.circular(30),
@@ -101,15 +99,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
 
-          // Scrollable Dashboard Content
+          // Fixed Dashboard Content (no scrolling)
           Expanded(
             child: SafeArea(
               top: false,
-              child: SingleChildScrollView(
-                physics: const ClampingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     // Greeting
                     Text(
@@ -139,12 +137,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 19),
+                    const SizedBox(height: 10),
 
                     // Combined Balance Card
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(18),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: AppTheme.midnightBlue,
                         borderRadius: BorderRadius.circular(17),
@@ -184,12 +182,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 10),
                           Container(
                             height: 1,
                             color: Colors.white24,
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 9),
                           Row(
                             children: [
                               const Expanded(
@@ -220,7 +218,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 23),
+                    const SizedBox(height: 8),
 
                     // Quick Actions
                     Row(
@@ -287,7 +285,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 10),
 
                     // Business Overview
                     _SectionHeading(
@@ -322,70 +320,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 24),
 
-                    // Recent Activity
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _SectionHeading(
-                            title: 'Recent Activity',
-                            color: textColor,
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () =>
-                              _showComingSoon('Transactions'),
-                          child: Text(
-                            'View All',
-                            style: TextStyle(
-                              color: mutedColor,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 23,
-                        horizontal: 15,
-                      ),
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.receipt_long_outlined,
-                            color: mutedColor,
-                            size: 31,
-                          ),
-                          const SizedBox(height: 9),
-                          Text(
-                            'No transactions yet',
-                            style: TextStyle(
-                              color: textColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Your recent activity will appear here.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: mutedColor,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -396,8 +331,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
       // Fixed Bottom Navigation
       bottomNavigationBar: _BottomNavigation(
-        isDark: isDark,
-        cardColor: cardColor,
         onTap: _showComingSoon,
       ),
     );
@@ -576,22 +509,14 @@ class _OverviewCard extends StatelessWidget {
 
 // Bottom Navigation
 class _BottomNavigation extends StatelessWidget {
-  final bool isDark;
-  final Color cardColor;
   final ValueChanged<String> onTap;
 
-  const _BottomNavigation({
-    required this.isDark,
-    required this.cardColor,
-    required this.onTap,
-  });
+  const _BottomNavigation({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final activeColor =
-        isDark ? AppTheme.silver : AppTheme.midnightBlue;
-    final inactiveColor =
-        isDark ? Colors.white60 : Colors.blueGrey;
+    const activeColor = Colors.white;
+    const inactiveColor = AppTheme.silver;
 
     return ClipRRect(
       borderRadius: const BorderRadius.only(
@@ -599,23 +524,11 @@ class _BottomNavigation extends StatelessWidget {
         topRight: Radius.circular(28),
       ),
       child: Container(
-        decoration: BoxDecoration(
-          color: cardColor,
-          border: Border(
-            top: BorderSide(
-              color: isDark
-                  ? Colors.white10
-                  : AppTheme.silver.withValues(alpha: 0.25),
-            ),
-          ),
-        ),
+        color: AppTheme.midnightBlue,
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             child: Row(
               children: [
                 _NavItem(
@@ -725,7 +638,7 @@ class _NavItem extends StatelessWidget {
                 const SizedBox(height: 3),
             ],
           ),
-        ),
+      ),
       ),
     );
   }
